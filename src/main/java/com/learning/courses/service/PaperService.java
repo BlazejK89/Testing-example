@@ -16,7 +16,7 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-public class PaperService {
+public class  PaperService {
 
   private final PaperRepository paperRepository;
   private final PaperMapper paperMapper;
@@ -42,7 +42,10 @@ public class PaperService {
 
   @Transactional(readOnly = true)
   public List<PaperDTO> getPapersByTutor(Long tutorId) {
-    personService.getPersonEntity(tutorId);
+    var tutor = personService.getPersonEntity(tutorId);
+    if (tutor.getRole() != Role.TUTOR) {
+      throw new InvalidRoleException(tutorId, Role.TUTOR, tutor.getRole());
+    }
     return paperMapper.toDTO(paperRepository.findAllByTutorId(tutorId));
   }
 

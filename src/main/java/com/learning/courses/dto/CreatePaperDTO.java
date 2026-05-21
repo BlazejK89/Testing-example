@@ -4,6 +4,7 @@ import com.learning.courses.model.enums.PaperType;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -21,6 +22,7 @@ public class CreatePaperDTO implements Serializable {
   @Schema(example = "ARTICLE")
   protected PaperType type;
 
+  @Size(max = 20)
   @Schema(example = "978-3-16-148410-0")
   protected String isbn;
 
